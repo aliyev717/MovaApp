@@ -70,6 +70,7 @@ dependencies {
     //retrofit
     implementation("com.squareup.retrofit2:retrofit:3.0.0")
     implementation("com.squareup.retrofit2:converter-gson:2.7.2")
+    implementation("com.squareup.okhttp3:logging-interceptor:5.5.1")
 
     //hilt
     implementation("com.google.dagger:hilt-android:2.60.1")

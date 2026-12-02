@@ -25,3 +25,7 @@ val Gray3D = Color(0xFF2E333D)
 val WhiteEB = Color(0xFFE5E7EB)
 
 val Gray3F = Color(0xFF35383F)
+
+val Purple83 = Color(0xFFAE8783)
+
+val Gray21 = Color(0x191B21F2)
