@@ -18,7 +18,8 @@ fun MovieRow(
     header: String,
     footer: String,
     movies: List<MoviesDTO>,
-    onSeeAllClick: () -> Unit
+    onSeeAllClick: () -> Unit,
+    onMovieClick: (Int) -> Unit
 ) {
     Column {
         SectionHeader(
@@ -39,7 +40,9 @@ fun MovieRow(
                         .width(130.dp)
                         .height(190.dp),
                     rank = null,
-                    onBookMarkClick = {})
+                    onBookMarkClick = {},
+                    onMovieClick = onMovieClick
+                )
             }
         }
     }

@@ -45,7 +45,8 @@ fun HomeScreen(
     state: HomeUiState,
     onSeeAllClick1: () -> Unit,
     onSeeAllClick2: () -> Unit,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onMovieClick: (Int) -> Unit
 ) {
 
     val featuredMovie = state.topRatedMovies.firstOrNull()
@@ -79,14 +80,16 @@ fun HomeScreen(
                     "Top 10 Movies This Week",
                     "See all",
                     state.popularMovies,
-                    onSeeAllClick = onSeeAllClick1
+                    onSeeAllClick = onSeeAllClick1,
+                    onMovieClick
                 )
                 Spacer(Modifier.height(24.dp))
                 MovieRow(
                     "New Releases",
                     "See all",
                     state.nowPlayingMovies,
-                    onSeeAllClick = onSeeAllClick2
+                    onSeeAllClick = onSeeAllClick2,
+                    onMovieClick
                 )
             }
         }

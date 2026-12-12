@@ -23,8 +23,11 @@ fun NavGraphBuilder.homeNavigation(navController: NavController) {
 
         HomeScreen(
             state = state,
-            onSeeAllClick1 = { navController.navigate(Route.DetailRoute.createRoute("popular")) },
-            onSeeAllClick2 = { navController.navigate(Route.DetailRoute.createRoute("now_playing")) },
-            onClick = { navController.navigate(Route.NotificationRoute.route) })
+            onSeeAllClick1 = { navController.navigate(Route.SeeAllRoute.createRoute("popular")) },
+            onSeeAllClick2 = { navController.navigate(Route.SeeAllRoute.createRoute("now_playing")) },
+            onClick = { navController.navigate(Route.NotificationRoute.route) },
+            onMovieClick = { id ->
+                navController.navigate(Route.DetailRoute.createRoute(id))
+            })
     }
 }

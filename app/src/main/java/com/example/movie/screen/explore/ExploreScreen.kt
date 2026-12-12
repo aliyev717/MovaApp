@@ -85,10 +85,13 @@ fun ExploreScreen(state: ExploreUiState, event: (ExploreEvent) -> Unit) {
                             MovieCardItem(
                                 moviesDTO = movie,
                                 rank = null,
+                                isBookmarked = movie.id in state.savedIds,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .aspectRatio(0.68f)
-                            ) { }
+                                    .aspectRatio(0.68f),
+                                onMovieClick = {},
+                                onBookMarkClick = { event(ExploreEvent.ToggleBookmark(movie)) }
+                            )
                         }
                     }
                 }

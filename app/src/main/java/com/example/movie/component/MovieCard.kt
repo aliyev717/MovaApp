@@ -2,16 +2,16 @@ package com.example.movie.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -33,22 +33,25 @@ import java.util.Locale
 
 @Composable
 fun MovieCardItem(
-    moviesDTO: MoviesDTO,
+    moviesDTO: MoviesDTO? = null,
     modifier: Modifier = Modifier,
     rank: Int? = null,
-    onBookMarkClick: () -> Unit
+    isBookmarked: Boolean = false,
+    onBookMarkClick: () -> Unit,
+    onMovieClick: (Int) -> Unit,
 ) {
     val formattedRating =
-        moviesDTO.voteAverage?.let { String.format(Locale.US, "%.1f", it) } ?: "0.0"
+        moviesDTO?.voteAverage?.let { String.format(Locale.US, "%.1f", it) } ?: "0.0"
 
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
             .background(color = Gray20)
+            .clickable(onClick = { moviesDTO?.id?.let { onMovieClick(it) } }),
     ) {
         AsyncImage(
-            model = moviesDTO.posterUrl,
-            contentDescription = moviesDTO.title,
+            model = moviesDTO?.posterUrl,
+            contentDescription = moviesDTO?.title,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
@@ -71,10 +74,27 @@ fun MovieCardItem(
             )
         }
 
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(8.dp)
+                .size(32.dp)
+                .background(color = Color.Black.copy(alpha = 0.5f), shape = CircleShape)
+                .clickable { onBookMarkClick() },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                contentDescription = "save",
+                tint = Color.White,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+
         if (rank != null) {
             Box(
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
+                    .align(Alignment.Center)
                     .fillMaxWidth()
                     .height(60.dp)
                     .background(
@@ -86,31 +106,15 @@ fun MovieCardItem(
                     )
             )
 
-            Row(
+            Text(
+                text = "#$rank",
+                color = Color.White,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-
-                Text(
-                    text = "#$rank",
-                    color = Color.White,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
-
-                Icon(
-                    imageVector = Icons.Outlined.BookmarkBorder,
-                    contentDescription = "save",
-                    tint = Color.White,
-                    modifier = Modifier
-                        .size(20.dp)
-                        .clickable { onBookMarkClick() }
-                )
-            }
+                    .align(Alignment.BottomStart)
+                    .padding(horizontal = 10.dp, vertical = 8.dp)
+            )
         }
     }
 }

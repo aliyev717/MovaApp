@@ -20,11 +20,24 @@ sealed class Route(val route: String) {
 
     data object ProfileRoute : Route("profileRoute")
 
-    data object DetailRoute : Route("detailRoute/{section}") {
-        fun createRoute(section: String) = "detailRoute/$section"
+    data object SeeAllRoute : Route("seeAllRoute/{section}") {
+        fun createRoute(section: String) = "seeAllRoute/$section"
     }
 
     data object ExploreRoute : Route("exploreRoute")
     data object NotificationRoute : Route("notificationRoute")
+    data object DetailRoute : Route("detailRoute/{movieId}") {
+        fun createRoute(id: Int) = "detailRoute/$id"
+    }
+
+    data object ActorRoute : Route("actorRoute/{actorId}") {
+        fun createRoute(id: Int) = "actorRoute/$id"
+    }
+
+    data object CommentRoute : Route("commentRoute/{movieId}") {
+        fun createRoute(id: Int) = "commentRoute/$id"
+    }
+
+    data object MyListRoute : Route("myListRoute")
 
 }

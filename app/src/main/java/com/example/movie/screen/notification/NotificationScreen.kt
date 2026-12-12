@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.movie.component.FIlterBar
+import com.example.movie.screen.notification.component.NotificationMovieCard
 import com.example.movie.ui.theme.Gray20
 
 @Composable

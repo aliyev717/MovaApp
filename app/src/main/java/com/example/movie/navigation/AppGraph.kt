@@ -12,13 +12,17 @@ import com.example.movie.common.AppBottomNavBar
 import com.example.movie.common.bottomNavItems
 import com.example.movie.component.BackTopBar
 import com.example.movie.component.CustomTopBar
+import com.example.movie.screen.actors.actorNavigation
+import com.example.movie.screen.comment.commentNavigation
 import com.example.movie.screen.detail.detailNavigation
 import com.example.movie.screen.explore.exploreNavigation
 import com.example.movie.screen.home.homeNavigation
 import com.example.movie.screen.login.loginNavigation
+import com.example.movie.screen.mylist.myListNavigation
 import com.example.movie.screen.notification.notificationNavigation
 import com.example.movie.screen.profile.profileNavigation
 import com.example.movie.screen.register.registerNavigation
+import com.example.movie.screen.see_all.seeAllNavigation
 import com.example.movie.screen.splash.splashNavigation
 
 @Composable
@@ -31,13 +35,16 @@ fun AppGraph() {
 
     val bottomBarRoutes = listOf(
         Route.HomeRoute.route,
-        Route.ExploreRoute.route
+        Route.ExploreRoute.route,
+        Route.MyListRoute.route
     )
     val showBottomBar = currentRoute in bottomBarRoutes
 
     val selectedIndex = when (currentRoute) {
         Route.ExploreRoute.route -> 1
-        else -> 0
+        //else -> 0
+        Route.HomeRoute.route -> 0
+        else -> 2
     }
 
     Scaffold(
@@ -57,13 +64,29 @@ fun AppGraph() {
                     }
                 )
 
-                Route.DetailRoute.route -> BackTopBar(
+                Route.SeeAllRoute.route -> BackTopBar(
                     text = "Movie Details",
                     onClick = { navController.popBackStack() }
                 )
 
                 Route.NotificationRoute.route -> BackTopBar(
                     text = "Notifications",
+                    onClick = { navController.popBackStack() }
+                )
+                Route.DetailRoute.route -> BackTopBar(
+                    text = "Movie Details",
+                    onClick = { navController.popBackStack() }
+                )
+
+                Route.MyListRoute.route -> CustomTopBar(
+                    text = "Explore",
+                    onNotificationClick = {
+                        navController.navigate(Route.NotificationRoute.route)
+                    }
+                )
+
+                Route.ActorRoute.route -> BackTopBar(
+                    text = "Movie Details",
                     onClick = { navController.popBackStack() }
                 )
             }
@@ -84,6 +107,11 @@ fun AppGraph() {
                                 popUpTo(Route.ExploreRoute.route)
                                 launchSingleTop = true
                             }
+
+                            2 -> navController.navigate(Route.MyListRoute.route) {
+                                popUpTo(Route.MyListRoute.route)
+                                launchSingleTop = true
+                            }
                         }
                     }
                 )
@@ -99,10 +127,14 @@ fun AppGraph() {
             splashNavigation(navController)
             homeNavigation(navController)
             loginNavigation(navController)
-            detailNavigation(navController)
+            seeAllNavigation(navController)
             profileNavigation(navController)
             exploreNavigation(navController)
             notificationNavigation(navController)
+            detailNavigation(navController)
+            actorNavigation(navController)
+            commentNavigation(navController)
+            myListNavigation(navController)
         }
     }
 }

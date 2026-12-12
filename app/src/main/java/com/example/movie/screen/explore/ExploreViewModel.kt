@@ -6,23 +6,40 @@ import com.example.movie.common.Resource
 import com.example.movie.data.model.MoviesDTO
 import com.example.movie.data.model.MoviesResponseDTO
 import com.example.movie.repository.AppRepository
+import com.example.movie.repository.MyListRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class ExploreViewModel @Inject constructor(
-    private val appRepository: AppRepository
+    private val appRepository: AppRepository,
+    private val myListRepository: MyListRepository
 ) : BaseViewModel<ExploreUiState, ExploreEvent, ExploreEffect>(ExploreUiState()) {
+
+    init {
+        viewModelScope.launch {
+            myListRepository.getMovie().collect { list ->
+                updateState { it.copy(savedIds = list.mapNotNull { movie -> movie.id }.toSet()) }
+            }
+        }
+    }
 
     override fun onEvent(event: ExploreEvent) {
         when (event) {
-            is ExploreEvent.LoadMovies -> {
-                getMovie(event.page)
-            }
+            is ExploreEvent.LoadMovies -> getMovie(event.page)
+            is ExploreEvent.OnChangeSearchBox -> updateState { it.copy(searchBox = event.search) }
+            is ExploreEvent.ToggleBookmark -> toggleBookmark(event.movie)
+        }
+    }
 
-            is ExploreEvent.OnChangeSearchBox -> {
-                updateState { it.copy(searchBox = event.search) }
+    private fun toggleBookmark(movie: MoviesDTO) {
+        val movieId = movie.id ?: return
+        viewModelScope.launch {
+            if (movieId in getCurrentState().savedIds) {
+                myListRepository.removeMovie(movieId)
+            } else {
+                myListRepository.addMovie(movie)
             }
         }
     }
@@ -61,7 +78,8 @@ data class ExploreUiState(
     val isLoading: Boolean = false,
     val errorMessage: String? = null,
     val movies: List<MoviesDTO> = emptyList(),
-    val searchBox: String = ""
+    val searchBox: String = "",
+    val savedIds: Set<Int> = emptySet()
 ) {
     val filteredMovies: List<MoviesDTO>
         get() {
@@ -82,6 +100,7 @@ data class ExploreUiState(
 sealed interface ExploreEvent {
     data class LoadMovies(val page: Int) : ExploreEvent
     data class OnChangeSearchBox(val search: String) : ExploreEvent
+    data class ToggleBookmark(val movie: MoviesDTO) : ExploreEvent
 }
 
 sealed interface ExploreEffect
